@@ -7,6 +7,29 @@ import java.util.Set;
 
 public class MaxProduct {
 
+    /**
+     * 3732. 一次替换后的三元素最大乘积
+     * 3 <= nums.length <= 10^5
+     * -10^5 <= nums[i] <= 10^5
+     */
+    public long maxProduct3732(int[] nums) {
+        long m1 = 0;
+        long m2 = 0;
+        for (int num : nums) {
+            int abs = Math.abs(num);
+            if (abs >= Math.abs(m1)) {
+                m2 = m1;
+                m1 = num;
+            } else if (abs > Math.abs(m2)) {
+                m2 = num;
+            }
+        }
+        long l = m1 * m2;
+        if (l == 0) return 0;
+        if (l > 0) return l * 100000;
+        return l * -100000;
+    }
+
     // 2 <= words.length <= 1000
     public int maxProduct(String[] words) {
         Arrays.sort(words, Comparator.comparingInt(String::length));
