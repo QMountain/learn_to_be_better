@@ -1,5 +1,7 @@
 package algorithm.leetcode.easy.c;
 
+import java.math.BigDecimal;
+
 public class CheckRecord {
 
     public boolean checkRecord(String s) {
@@ -36,6 +38,20 @@ public class CheckRecord {
 
     public static void main(String[] args) {
         CheckRecord checkRecord = new CheckRecord();
-        System.out.println(checkRecord.checkRecord("LALL"));
+        //System.out.println(checkRecord.checkRecord("LALL"));
+        long l = Math.abs((long) Integer.MIN_VALUE) % 60;
+        System.out.println(l);
+        System.out.println(Math.abs((long) Integer.MIN_VALUE));
+        int i = Math.abs(Integer.MIN_VALUE) % 60;
+        System.out.println(i);
+        System.out.println(Math.abs(Integer.MIN_VALUE));
+        final BigDecimal decimal = BigDecimal.valueOf(0.1F);
+        System.out.println(decimal);
+        final BigDecimal decimal2 = BigDecimal.valueOf(0.1D);
+        System.out.println(decimal2);
+        final BigDecimal decimal3 = BigDecimal.valueOf(0.1);
+        System.out.println(decimal3);
+        final BigDecimal decimal4 = BigDecimal.valueOf(0.3);
+        System.out.println(decimal4);
     }
 }
