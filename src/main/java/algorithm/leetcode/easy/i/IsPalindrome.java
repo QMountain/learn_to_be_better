@@ -8,6 +8,49 @@ import java.util.Objects;
 
 public class IsPalindrome {
 
+    /**
+     * 面试题 02.06. 回文链表
+     */
+    public boolean isPalindromeMST0206(ListNode head) {
+        int length = 0;
+        ListNode cur = head;
+        while (cur != null) {
+            length++;
+            cur = cur.next;
+        }
+        if (length < 2) {
+            return true;
+        }
+        cur = head;
+        int half = length / 2;
+        for (int i = 0; i < half - 1; i++) {
+            cur = cur.next;
+        }
+        ListNode nh;
+        if (length % 2 == 0) {
+            nh = cur.next;
+        } else {
+            nh = cur.next.next;
+        }
+        ListNode oldHead = head;
+        for (int i = 0; i < half; i++) {
+            ListNode oldNext = nh.next;
+            nh.next = head;
+            head = nh;
+            if (oldNext != null) {
+                nh = oldNext;
+            }
+        }
+        for (int i = 0; i < half; i++) {
+            if (nh.val != oldHead.val) {
+                return false;
+            }
+            oldHead = oldHead.next;
+            nh = nh.next;
+        }
+        return true;
+    }
+
     public boolean isPalindrome(ListNode head) {
         List<Integer> list = new ArrayList<>();
         while (head != null) {
@@ -56,12 +99,15 @@ public class IsPalindrome {
 
     public static void main(String[] args) {
         IsPalindrome isPalindrome = new IsPalindrome();
-        /*System.out.println(isPalindrome.isPalindrome(new ListNode(1,
-                new ListNode(2,
+        System.out.println(isPalindrome.isPalindromeMST0206(null));
+        System.out.println(isPalindrome.isPalindromeMST0206(
+                new ListNode(1,
                         new ListNode(2,
-                                new ListNode(1))))));
-        System.out.println(isPalindrome.isPalindrome(new ListNode(1, new ListNode(2))));
-*/
+                                new ListNode(2,
+                                        new ListNode(1))))));
+        System.out.println(isPalindrome.isPalindromeMST0206(
+                new ListNode(1,
+                        new ListNode(2))));
         //System.out.println(isPalindrome.isPalindrome("A man, a plan, a canal: Panama"));
         System.out.println(isPalindrome.isPalindrome("1a2"));
     }
