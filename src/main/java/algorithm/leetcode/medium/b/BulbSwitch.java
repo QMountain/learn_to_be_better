@@ -2,7 +2,19 @@ package algorithm.leetcode.medium.b;
 
 public class BulbSwitch {
 
+    /**
+     * 319. 灯泡开关
+     * 0 <= n <= 10^9
+     */
     public int bulbSwitch(int n) {
+        int sqrt = (int) Math.sqrt(n + 1);
+        if (sqrt * sqrt == n + 1) {
+            return sqrt - 1;
+        }
+        return sqrt;
+    }
+
+    public int bulbSwitch2(int n) {
         if (n < 2) {
             return n;
         }
